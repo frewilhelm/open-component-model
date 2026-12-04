@@ -1,0 +1,30 @@
+components:
+- name: acme.org/podinfo
+  version: 6.9.1
+  provider: {name: acme.org}
+  resources:
+  - name: chart
+    type: helmChart
+    version: 6.9.1
+    access: {type: ociArtifact, imageReference: "ghcr.io/stefanprodan/charts/podinfo:6.9.1"}
+  - name: podinfo-image
+    type: ociImage
+    version: 6.9.1
+    access: {type: ociArtifact, imageReference: "ghcr.io/stefanprodan/podinfo:6.9.1"}
+  - name: redis-image
+    type: ociImage
+    version: 7.0.7
+    access: {type: ociArtifact, imageReference: "docker.io/library/redis:7.0.7"}
+- name: acme.org/redis
+  version: 20.6.2
+  provider: {name: acme.org}
+  resources:
+  - name: chart
+    type: helmChart
+    version: 20.6.2
+    input: {type: helm, helmRepository: "oci://registry-1.docker.io/bitnamicharts/redis", version: "20.6.2"}
+  - {name: redis, type: ociImage, version: 7.4.2, access: {type: ociArtifact, imageReference: "docker.io/bitnami/redis:7.4.2-debian-12-r0"}}
+  - {name: redis-sentinel, type: ociImage, version: 7.4.2, access: {type: ociArtifact, imageReference: "docker.io/bitnami/redis-sentinel:7.4.2-debian-12-r0"}}
+  - {name: redis-exporter, type: ociImage, version: 1.67.0, access: {type: ociArtifact, imageReference: "docker.io/bitnami/redis-exporter:1.67.0-debian-12-r0"}}
+  - {name: kubectl, type: ociImage, version: 1.32.0, access: {type: ociArtifact, imageReference: "docker.io/bitnami/kubectl:1.32.0-debian-12-r0"}}
+  - {name: os-shell, type: ociImage, version: "12", access: {type: ociArtifact, imageReference: "docker.io/bitnami/os-shell:12-debian-12-r34"}}
